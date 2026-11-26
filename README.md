@@ -63,9 +63,9 @@ The development of this library was started in the context of my master's [thesi
 
 ### Papers
 
-`Decoupling` has been used in the following papers:
-- "Making Tensor Decoupling More Robust and Less Parametric" (https://arxiv.org/abs/2610.16937)
-- "Warm Starting Neural Dynamics Models From Few Jacobian Samples" (https://arxiv.org/abs/2611.21465)
+`Decoupling` has been used for the experiments of the following papers:
+- ***Making Tensor Decoupling More Robust and Less Parametric*** (https://arxiv.org/abs/2610.16937)
+- ***Warm Starting Neural Dynamics Models From Few Jacobian Samples*** (https://arxiv.org/abs/2611.21465)
 
 ### Citing `Decoupling`
 
@@ -78,3 +78,4 @@ The development of this library was started in the context of my master's [thesi
   year = {2026},
 }
 ```
+
