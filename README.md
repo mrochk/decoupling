@@ -1,6 +1,6 @@
-![Logo](logo.png)
+![Logo](images/logo.png)
 
-# `Decoupling`: Fast tensor-based decoupling in Jax.
+# `Decoupling`: Fast tensor-based decoupling in Jax
 
 Tensor decoupling is a methodology for decoupling multivariate functions using tensor decompositions.
 
@@ -60,6 +60,12 @@ Our goal is to keep the source code as simple as possible, while being very fast
 ### Context
 
 The development of this library was started in the context of my master's [thesis](https://zenodo.org/records/23432244).
+
+### Papers
+
+`Decoupling` has been used in the following papers:
+- "Making Tensor Decoupling More Robust and Less Parametric" (https://arxiv.org/abs/2610.16937)
+- "Warm Starting Neural Dynamics Models From Few Jacobian Samples" (https://arxiv.org/abs/2611.21465)
 
 ### Citing `Decoupling`
 
