@@ -2,7 +2,7 @@
 name = "decoupling"
 version = "0.0.9"
 requires-python = ">=3.12"
-description = "Fast tensor decoupling library in Jax."
+description = "Fast tensor-based decoupling in Jax."
 authors = [{name="Maxime Rochkoulets", email="mrochkoulets@gmail.com"}]
 readme = "README.md"
 dependencies = [

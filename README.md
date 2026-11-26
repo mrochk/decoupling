@@ -1,6 +1,6 @@
 ![Logo](logo.png)
 
-# `Decoupling`: Fast tensor decoupling in Jax.
+# `Decoupling`: Fast tensor-based decoupling in Jax.
 
 Tensor decoupling is a methodology for decoupling multivariate functions using tensor decompositions.
 
@@ -37,7 +37,7 @@ You can easily get `decoupling` from PyPI:
 ```bash
 pip install decoupling
 ```
-Otherwise:
+Otherwise to install from source:
 ```bash
 git clone git@github.com:mrochk/decoupling.git
 pip install decoupling
@@ -48,24 +48,14 @@ pip install decoupling
 Tensor decoupling algorithms are used to find decoupled representations of target multivariate functions. This is illustrated below.
 
 <p align="center">
-<img src="examples/images/decoupling.png" width=800>
+<img src="images/decoupling.png" width=600>
 </p>
 
 This decoupled representation is a one-hidden-layer MLP, meaning that tensor decoupling approaches can be used to compress or build neural networks.
 
-You can read more about the basic methodology in this paper: https://arxiv.org/abs/1410.4060.
+You can read more about the basic methodology in [this paper](https://arxiv.org/abs/1410.4060).
 
-Our goal is to keep the source code as simple as possible, while being fast by leveraging Jax's JIT compiler. 
-
-### Examples
-
-To learn more about how this library works, feel free to take a look at some [examples](./examples/).
-
-### Testing
-
-```bash
-uv run python -m pytest -s # or ./test.sh
-```
+Our goal is to keep the source code as simple as possible, while being very fast by leveraging Jax's JIT compiler. 
 
 ### Context
 
@@ -76,7 +66,7 @@ The development of this library was started in the context of my master's [thesi
 ```
 @software{decoupling2026github,
   author = {Maxime Rochkoulets},
-  title = {Decoupling: Fast tensor decoupling in {JAX}.},
+  title = {Decoupling: Fast tensor-based decoupling in {JAX}.},
   url = {http://github.com/mrochk/decoupling},
   version = {0.0.9},
   year = {2026},
