@@ -4,9 +4,9 @@ from jaxtyping import jaxtyped, Float, Array
 from beartype.typing import Callable, Optional, Tuple
 
 from decoupling.result import Decoupling
+from decoupling.samples import Samples
 from decoupling import _ops as ops
 from decoupling.types import *
-from decoupling.samples import Samples
 
 @jaxtyped(typechecker=beartype)
 def collect_samples(function: Callable, inputs: X_dtype)-> Samples:
@@ -18,18 +18,11 @@ def collect_samples(function: Callable, inputs: X_dtype)-> Samples:
     return Samples(inputs, outputs, jacobians.transpose((1, 2, 0)))
 
 @jaxtyped(typechecker=beartype)
-def collect_samples_from_random(
-    key: Array,
-    function: Callable, 
-    ninputs: int,
-    N: int, 
-    minval: float = 0.0,
-    maxval: float = 1.0,
-)-> Samples:
-    '''Generate random samples x ~ U(min, max) and collect inputs, outputs and jacobians from `function`.'''
-    assert callable(function)
+def collect_samples_from_random(key: Array, func: Callable, ninputs: int, N: int, minval: float = 0.0, maxval: float = 1.0)-> Samples:
+    '''Generate random samples x ~ U(min, max) and collect inputs, outputs and jacobians from `func`.'''
+    assert callable(func)
     inputs = jax.random.uniform(key, shape=(N, ninputs), minval=minval, maxval=maxval)
-    return collect_samples(function, inputs)
+    return collect_samples(func, inputs)
 
 @jaxtyped(typechecker=beartype)
 def cpd_reconstruct(factors: Tuple, weights: Optional[Float[Array, 'r']] = None) -> J_dtype:

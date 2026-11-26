@@ -9,15 +9,21 @@ from decoupling.types import J_dtype, Y_dtype
 class JacobianScaler:
     '''
     Rescale the Jacobians so that each output is equally minimized.\\
-    Particularly useful for functions with vastly different gradient magnitudes.
+    Particularly useful for functions with vastly different gradient magnitudes.\\
+    Ref. https://arxiv.org/abs/2610.16937
     '''
 
     scaling_factors: Float[Array, 'n']
 
     @jaxtyped(typechecker=beartype)
     def __init__(self, jacobians: J_dtype):
+        self.scaling_factors = JacobianScaler._estimate_factors(jacobians)
+
+    @staticmethod
+    def _estimate_factors(jacobians: J_dtype) -> Float[Array, 'n']:
         n, m, N = jacobians.shape
-        self.scaling_factors = jnp.linalg.norm(jacobians.reshape(n, -1), axis=1) / jnp.sqrt(m*N)
+        norms = jnp.linalg.norm(jacobians.reshape(n, -1), axis=1)
+        return norms / jnp.sqrt(m*N)
         
     @jaxtyped(typechecker=beartype)
     def scale(self, jacobians: J_dtype, outputs: Y_dtype) -> Tuple[J_dtype, Y_dtype]:
